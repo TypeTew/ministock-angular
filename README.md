@@ -158,6 +158,8 @@ GET https://www.itgenius.co.th/sandbox_api/ministockapi/public/api/products
 - คืนค่า `Observable<ProductModel[]>` / `Observable<ProductModel | null>` และคืน array ว่างหรือ `null` หาก request หรือ parse ล้มเหลว
 
 > หน้า Product Detail ใช้ `GET /product/{id}` ของ sandbox นี้ (ตัวพิมพ์เล็ก) — ส่วน `GET /api/Product/{id}` (พิมพ์ใหญ่) เป็น route ของ .NET API ในคอร์สใหม่ ซึ่งเป็นคนละ backend
+>
+> รายละเอียด endpoint, payload, test data และ test cases ของทุก API ดูได้ที่ [`docs/api-spec.md`](docs/api-spec.md)
 
 ## หมายเหตุ Bootstrap 6 (alpha)
 
