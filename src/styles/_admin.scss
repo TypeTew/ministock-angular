@@ -6,11 +6,15 @@
 .backend-shell {
   --admin-header-height: 64px;
 
+  position: relative;
+  min-height: 100vh;
   overflow-x: hidden;
   padding-top: var(--admin-header-height);
 
   .content-wrapper {
+    min-height: calc(100vh - var(--admin-header-height));
     padding-top: 1rem;
+    padding-bottom: 4.5rem;
     overflow-x: hidden;
     background: #fff;
   }

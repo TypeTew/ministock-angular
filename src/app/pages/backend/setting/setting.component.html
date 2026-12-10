@@ -1,1 +1,161 @@
-<p>setting works!</p>
+<div class="container-fluid">
+  <nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a routerLink="/backend">Dashboard</a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">System Settings</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h1 class="h4 mb-0">System Settings</h1>
+  </div>
+
+  @if (savedMessage()) {
+    <div class="alert alert-success mb-3" role="status">
+      <i class="fas fa-circle-check me-2" aria-hidden="true"></i>{{ savedMessage() }}
+    </div>
+  }
+
+  <form (ngSubmit)="saveSettings()">
+    <div class="row">
+      <div class="col-12 lg:col-6 mb-4">
+        <div class="card h-100">
+          <div class="card-header">
+            <strong>Store &amp; Organization Profile</strong>
+          </div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label class="form-label" for="settingStoreName">Store / Warehouse Name</label>
+              <input
+                id="settingStoreName"
+                name="storeName"
+                type="text"
+                class="form-control"
+                [ngModel]="storeName()"
+                (ngModelChange)="storeName.set($event)"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="settingContactEmail">Notification Email</label>
+              <input
+                id="settingContactEmail"
+                name="contactEmail"
+                type="email"
+                class="form-control"
+                [ngModel]="contactEmail()"
+                (ngModelChange)="contactEmail.set($event)"
+                required
+              />
+            </div>
+            <div class="row">
+              <div class="col-12 sm:col-6 mb-3 sm:mb-0">
+                <label class="form-label" for="settingPhone">Contact Phone</label>
+                <input
+                  id="settingPhone"
+                  name="contactPhone"
+                  type="tel"
+                  class="form-control"
+                  [ngModel]="contactPhone()"
+                  (ngModelChange)="contactPhone.set($event)"
+                />
+              </div>
+              <div class="col-12 sm:col-6">
+                <label class="form-label" for="settingCurrency">Default Currency</label>
+                <select
+                  id="settingCurrency"
+                  name="currency"
+                  class="form-select"
+                  [ngModel]="currency()"
+                  (ngModelChange)="currency.set($event)"
+                >
+                  <option value="THB">THB (Thai Baht)</option>
+                  <option value="USD">USD (US Dollar)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 lg:col-6 mb-4">
+        <div class="card h-100">
+          <div class="card-header">
+            <strong>Inventory &amp; Alert Preferences</strong>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-12 sm:col-6 mb-3 sm:mb-0">
+                <label class="form-label" for="settingThreshold">Low-Stock Threshold (Units)</label>
+                <input
+                  id="settingThreshold"
+                  name="lowStockThreshold"
+                  type="number"
+                  min="1"
+                  class="form-control"
+                  [ngModel]="lowStockThreshold()"
+                  (ngModelChange)="lowStockThreshold.set($event)"
+                />
+              </div>
+              <div class="col-12 sm:col-6">
+                <label class="form-label" for="settingSkuPrefix">Barcode / SKU Prefix</label>
+                <input
+                  id="settingSkuPrefix"
+                  name="skuPrefix"
+                  type="text"
+                  class="form-control"
+                  [ngModel]="skuPrefix()"
+                  (ngModelChange)="skuPrefix.set($event)"
+                />
+              </div>
+            </div>
+
+            <div class="form-check mb-2">
+              <input
+                id="settingShowOut"
+                name="showOutOfStock"
+                type="checkbox"
+                class="form-check-input"
+                [ngModel]="showOutOfStock()"
+                (ngModelChange)="showOutOfStock.set($event)"
+              />
+              <label class="form-check-label" for="settingShowOut">
+                Display out-of-stock products in main catalog
+              </label>
+            </div>
+
+            <div class="form-check mb-3">
+              <input
+                id="settingEmailAlerts"
+                name="emailAlerts"
+                type="checkbox"
+                class="form-check-input"
+                [ngModel]="emailAlerts()"
+                (ngModelChange)="emailAlerts.set($event)"
+              />
+              <label class="form-check-label" for="settingEmailAlerts">
+                Send automatic email summary when items fall below threshold
+              </label>
+            </div>
+
+            <div class="p-3 bg-light rounded small">
+              <strong class="d-block mb-1">Catalog API Endpoint</strong>
+              <code>https://www.itgenius.co.th/sandbox_api/ministockapi/public/api/products</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <button type="submit" class="btn btn-primary">
+        <i class="fas fa-floppy-disk me-1" aria-hidden="true"></i> Save Settings
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="resetDefaults()">
+        Reset Defaults
+      </button>
+    </div>
+  </form>
+</div>

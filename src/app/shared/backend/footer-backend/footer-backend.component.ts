@@ -5,4 +5,6 @@ import { Component } from '@angular/core';
   templateUrl: './footer-backend.component.html',
   styleUrl: './footer-backend.component.scss',
 })
-export class FooterBackendComponent {}
+export class FooterBackendComponent {
+  protected readonly currentYear = new Date().getFullYear();
+}

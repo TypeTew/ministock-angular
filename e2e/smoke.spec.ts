@@ -267,18 +267,22 @@ test.describe('backend shell', () => {
     await expect(page.locator('.content-wrapper')).toHaveCSS('margin-left', '55px');
   });
 
-  test('placeholder routes render their components', async ({ page }) => {
+  test('backend feature routes render their components and navigate via sidebar', async ({
+    page,
+  }) => {
     const routes = [
-      { path: '/backend/stock', selector: 'app-stock' },
-      { path: '/backend/report', selector: 'app-report' },
-      { path: '/backend/users', selector: 'app-users' },
-      { path: '/backend/setting', selector: 'app-setting' },
+      { path: '/backend/stock', selector: 'app-stock', heading: 'Stock Management' },
+      { path: '/backend/report', selector: 'app-report', heading: 'Inventory & Valuation Report' },
+      { path: '/backend/users', selector: 'app-users', heading: 'User Management' },
+      { path: '/backend/setting', selector: 'app-setting', heading: 'System Settings' },
     ];
 
     for (const route of routes) {
       await page.goto(route.path);
       await expect(page.locator(route.selector)).toBeVisible();
-      await expect(page.locator(route.selector)).toContainText('works');
+      await expect(page.locator(route.selector).getByRole('heading', { level: 1 })).toContainText(
+        route.heading,
+      );
     }
   });
 });

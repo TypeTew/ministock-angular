@@ -15,10 +15,15 @@ describe('BackendLayoutComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the routed dashboard outlet', () => {
+  it('should render header, sidebar, routed outlet, and footer', () => {
     const fixture = TestBed.createComponent(BackendLayoutComponent);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.content-wrapper router-outlet')).toBeTruthy();
+
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('app-header-backend')).toBeTruthy();
+    expect(element.querySelector('app-sidebar')).toBeTruthy();
+    expect(element.querySelector('.content-wrapper router-outlet')).toBeTruthy();
+    expect(element.querySelector('app-footer-backend')).toBeTruthy();
   });
 
   it('should toggle the sidebar', () => {
