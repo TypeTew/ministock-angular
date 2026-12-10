@@ -165,4 +165,4 @@ GET https://www.itgenius.co.th/sandbox_api/ministockapi/public/api/products
 ## Testing
 
 - **Unit test (Vitest):** อยู่ในไฟล์ `*.spec.ts` ข้าง component/service — ใช้ `TestBed` + `provideRouter([])` และ Vitest globals (`describe`, `it`, `expect`, `vi`)
-- **E2E (Playwright):** อยู่ใน `e2e/` — ครอบคลุม storefront, carousel, tabs, login flow, backend shell, การโหลดสินค้าจาก API จริง, admin navbar responsive, การจัดวาง header/sidebar และ submenu ใต้เมนูแม่
+- **E2E (Playwright):** อยู่ใน `e2e/` — ครอบคลุม storefront, carousel (ปุ่ม/indicator), tabs, login (สำเร็จ/ผิด), debug binding, Back to Home, backend shell, admin navbar responsive, header/sidebar layout, submenu ใต้เมนูแม่, placeholder routes, wildcard redirect, การโหลดสินค้าจาก API จริง และ mocked API ที่มี PHP warnings ปน JSON
