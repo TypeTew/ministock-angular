@@ -34,7 +34,7 @@ ministock-angular/
 │   │   ├── app.component.*       # Root component (<router-outlet>)
 │   │   ├── layouts/              # เลย์เอาต์หลัก 3 แบบ
 │   │   │   ├── frontend-layout/
-│   │   │   ├── backend-layout/       # SB Admin shell (sidebar/navbar)
+│   │   │   ├── backend-layout/       # navbar + sidebar + router-outlet (admin shell)
 │   │   │   └── login-register-layout/
 │   │   ├── pages/                # หน้าจอต่างๆ
 │   │   │   ├── frontend/             # home, about, contact
@@ -42,7 +42,7 @@ ministock-angular/
 │   │   │   └── login-register/
 │   │   ├── shared/               # component ที่ใช้ร่วมกัน
 │   │   │   ├── frontend/             # header-front, footer-front
-│   │   │   └── backend/              # header-backend, footer-backend, sidebar
+│   │   │   └── backend/              # header-backend, footer-backend, sidebar (stub)
 │   │   ├── models/
 │   │   │   └── product.model.ts
 │   │   └── services/
@@ -73,6 +73,27 @@ ministock-angular/
 | `/backend/users` | BackendLayout | Users (placeholder) |
 | `/backend/setting` | BackendLayout | Setting (placeholder) |
 | `/login` | LoginRegisterLayout | Login / Register |
+
+## Backend Layout (Admin)
+
+navbar/sidebar ของ `/backend` **ไม่ได้อยู่ใน `shared/backend/`** แต่รวมอยู่ใน layout เดียว:
+
+| ส่วน | ไฟล์ / ตำแหน่ง |
+|---|---|
+| Navbar ด้านบน (brand + ปุ่ม toggle) | `src/app/layouts/backend-layout/backend-layout.component.html` → `<nav id="mainNav">` |
+| Sidebar (Dashboard, Charts, Components, ...) | ไฟล์เดียวกัน → `<ul class="navbar-nav navbar-sidenav">` |
+| เมนูขวา (Messages, Alerts, Search, Logout) | ไฟล์เดียวกัน → `<ul class="navbar-nav ms-auto">` |
+| เนื้อหาที่ route เข้ามา | ไฟล์เดียวกัน → `<router-outlet>` |
+| Logic เปิด/ปิด sidebar, dropdown, submenu | `backend-layout.component.ts` (Angular signals) |
+| Style | `src/styles/_admin.scss` (global แต่ scope ด้วย `.backend-shell`) |
+
+### Header / Sidebar sizing
+
+- Header สูง **64px** ผ่าน CSS variable `--admin-header-height` ใน `src/styles/_admin.scss`
+- Sidebar และ content ใช้ค่า offset เดียวกัน จึงไม่ทับกับ header
+- Desktop: header เป็นแถวเดียว, sidebar เริ่มใต้ header, submenu อยู่ใต้เมนูแม่
+- Mobile (< 992px): hamburger อยู่ซ้าย กดแล้วเปิด `navbar-collapse`
+- `shared/backend/header-backend`, `footer-backend`, `sidebar` เป็น **stub เปล่าๆ ที่ยังไม่ถูกเรียกใช้**
 
 ## สิ่งที่ต้องมี
 
@@ -108,6 +129,8 @@ npm start
 - Email: `admin@email.com`
 - Password: `1234`
 
+> หน้า `/login` มี debug panel `One Binding` / `Two Binding` แสดงค่าจาก template และ `userData | json` สำหรับการเรียนรู้ — panel นี้จะแสดง password ที่พิมพ์ด้วย จึงไม่ควรใช้ใน production
+
 ## คำสั่งที่ใช้บ่อย
 
 | คำสั่ง | ความหมาย |
@@ -137,8 +160,9 @@ GET https://www.itgenius.co.th/sandbox_api/ministockapi/public/api/products
 - ใช้ **CSS อย่างเดียว** ไม่โหลด Bootstrap JS หรือ jQuery; interaction ทั้งหมด (carousel, navbar collapse, dropdown, tabs, sidebar) ทำด้วย Angular signals
 - Responsive classes ใช้ prefix-first เช่น `md:col-4`, `md:mt-0`, `lg:d-none`
 - Class ที่ถูกถอด/เปลี่ยนใน BS6 (เช่น `btn-primary`, `dropdown-menu`, `text-white`) มี helper รองรับใน `src/styles/_compat.scss`
+- Sidebar ต้องมี `#mainNav .navbar-sidenav > .nav-item { display: block; }` เพราะ BS6 ตั้ง `.nav-item { display: flex; }` ซึ่งจะทำให้ submenu ไปลอยข้างๆ แทนที่จะอยู่ใต้เมนูแม่
 
 ## Testing
 
 - **Unit test (Vitest):** อยู่ในไฟล์ `*.spec.ts` ข้าง component/service — ใช้ `TestBed` + `provideRouter([])` และ Vitest globals (`describe`, `it`, `expect`, `vi`)
-- **E2E (Playwright):** อยู่ใน `e2e/` — ครอบคลุม storefront, carousel, tabs, login flow, backend shell และการโหลดสินค้าจาก API จริง
+- **E2E (Playwright):** อยู่ใน `e2e/` — ครอบคลุม storefront, carousel, tabs, login flow, backend shell, การโหลดสินค้าจาก API จริง, admin navbar responsive, การจัดวาง header/sidebar และ submenu ใต้เมนูแม่
