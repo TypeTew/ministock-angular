@@ -1,25 +1,46 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { LoginRegisterComponent } from './login-register.component';
 
 describe('LoginRegisterComponent', () => {
-  let component: LoginRegisterComponent;
-  let fixture: ComponentFixture<LoginRegisterComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ LoginRegisterComponent ]
-    })
-    .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(LoginRegisterComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [LoginRegisterComponent],
+      providers: [provideRouter([])],
+    }).compileComponents();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(LoginRegisterComponent);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should switch between login and register tabs', () => {
+    const fixture = TestBed.createComponent(LoginRegisterComponent);
+    fixture.detectChanges();
+
+    const tabs: NodeListOf<HTMLButtonElement> =
+      fixture.nativeElement.querySelectorAll('.nav-tabs .nav-link');
+    tabs[1].click();
+    fixture.detectChanges();
+
+    const panes: NodeListOf<HTMLElement> = fixture.nativeElement.querySelectorAll('.tab-pane');
+    expect(panes[1].classList.contains('active')).toBe(true);
+    expect(panes[0].classList.contains('active')).toBe(false);
+  });
+
+  it('should navigate to the backend on valid credentials', () => {
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    const fixture = TestBed.createComponent(LoginRegisterComponent);
+    const component = fixture.componentInstance as unknown as {
+      userData: { email: string; password: string };
+      submitLogin(): void;
+    };
+    component.userData = { email: 'admin@email.com', password: '1234' };
+    component.submitLogin();
+
+    expect(navigate).toHaveBeenCalledWith(['backend']);
   });
 });

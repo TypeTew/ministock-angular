@@ -1,67 +1,63 @@
-# MiniStock (Angular)
+# MiniStock (Angular 22)
 
-เว็บแอปตัวอย่างระบบจัดการสต็อกสินค้า พัฒนาด้วย **Angular 9** ใช้โครงสร้างแบบ 3 เลย์เอาต์ (Frontend / Backend / Login) ร่วมกับ Bootstrap 4 และ Font Awesome โดยข้อมูลสินค้าดึงจาก REST API ภายนอก
+เว็บแอปตัวอย่างระบบจัดการสต็อกสินค้า พัฒนาด้วย **Angular 22** แบบ standalone + zoneless ใช้ **Bootstrap 6 (alpha)** และ **Font Awesome 7** โดยข้อมูลสินค้าดึงจาก REST API ภายนอก
 
-> โปรเจคนี้เป็นโปรเจคแนวเรียนรู้/เดโม ไม่ใช่ระบบ production จริง
+> โปรเจคนี้ได้รับการ migration จาก Angular 9 + Bootstrap 4 + jQuery ตามแผนใน [`docs/migration-plan-ng22-bs6.md`](docs/migration-plan-ng22-bs6.md)
 
 ## Tech Stack
 
 | ส่วน | รายละเอียด |
 |---|---|
-| Framework | Angular 9.0.6 |
-| Language | TypeScript ~3.7.5 |
-| Reactive | RxJS ~6.5.4 |
-| UI | Bootstrap 4.4.1 (CDN), Font Awesome 5 (npm) + 4.7 (CDN) |
-| HTTP | `HttpClientModule` + `ProductService` |
-| Unit Test | Karma + Jasmine |
-| E2E Test | Protractor |
-| Lint | TSLint + codelyzer |
+| Framework | Angular 22.3.x (standalone components, zoneless, signals) |
+| Language | TypeScript 6.0.x (strict mode + strictTemplates) |
+| Reactive | RxJS 7.8.x + Angular signals (`toSignal`) |
+| UI | Bootstrap 6.0.0-alpha.2 (CSS only), Font Awesome 7.3.x |
+| Build | `@angular/build:application` (esbuild/Vite) |
+| Unit Test | Vitest + jsdom |
+| E2E Test | Playwright (Chromium) |
+| Lint | ESLint + angular-eslint |
+| Format | Prettier |
 
 ## โครงสร้างโปรเจค
 
 ```
 ministock-angular/
-├── e2e/                          # เทสต์ end-to-end (Protractor)
-│   ├── protractor.conf.js
-│   └── src/
-│       ├── app.e2e-spec.ts
-│       └── app.po.ts
+├── e2e/
+│   └── smoke.spec.ts             # Playwright smoke tests
+├── public/
+│   ├── assets/                   # รูปภาพ (logo, carousel, background)
+│   └── favicon.ico
 ├── src/
 │   ├── app/
-│   │   ├── app.module.ts         # NgModule หลัก (รวมทุก component)
-│   │   ├── app-routing.module.ts # Route ทั้งหมดของแอป
-│   │   ├── app.component.ts/html # Root component (<router-outlet>)
+│   │   ├── app.config.ts         # ApplicationConfig (router, HttpClient)
+│   │   ├── app.routes.ts         # Routes ทั้งหมด
+│   │   ├── app.component.*       # Root component (<router-outlet>)
 │   │   ├── layouts/              # เลย์เอาต์หลัก 3 แบบ
-│   │   │   ├── frontend-layout/      # header + router-outlet + footer
-│   │   │   ├── backend-layout/       # navbar/sidebar แบบ SB Admin
+│   │   │   ├── frontend-layout/
+│   │   │   ├── backend-layout/       # SB Admin shell (sidebar/navbar)
 │   │   │   └── login-register-layout/
 │   │   ├── pages/                # หน้าจอต่างๆ
-│   │   │   ├── frontend/             # home (carousel), about, contact
+│   │   │   ├── frontend/             # home, about, contact
 │   │   │   ├── backend/              # dashboard, stock, report, users, setting
-│   │   │   └── login-register/       # ฟอร์ม login/register (tab)
+│   │   │   └── login-register/
 │   │   ├── shared/               # component ที่ใช้ร่วมกัน
 │   │   │   ├── frontend/             # header-front, footer-front
 │   │   │   └── backend/              # header-backend, footer-backend, sidebar
 │   │   ├── models/
-│   │   │   └── product.model.ts      # Model ของสินค้า
+│   │   │   └── product.model.ts
 │   │   └── services/
-│   │       └── product.service.ts    # Service ดึงข้อมูลจาก API
-│   ├── assets/                   # รูปภาพ (logo, carousel)
-│   ├── environments/
-│   │   ├── environment.ts
-│   │   └── environment.prod.ts
-│   ├── index.html                # โหลด Bootstrap/jQuery/Popper ผ่าน CDN
-│   ├── main.ts
-│   ├── polyfills.ts
-│   ├── styles.scss               # Global styles + Font Awesome
-│   └── test.ts
+│   │       └── product.service.ts
+│   ├── styles/
+│   │   ├── _admin.scss           # SB Admin shell styles (scoped .backend-shell)
+│   │   └── _compat.scss          # helper classes ที่ Bootstrap 6 ไม่มีแล้ว
+│   ├── styles.scss               # global styles
+│   ├── index.html
+│   └── main.ts                   # bootstrapApplication()
 ├── angular.json
-├── karma.conf.js
-├── package.json
-├── tsconfig.json
-├── tsconfig.app.json
-├── tsconfig.spec.json
-└── tslint.json
+├── eslint.config.js
+├── playwright.config.ts
+├── tsconfig*.json
+└── package.json
 ```
 
 ## Routes
@@ -72,18 +68,21 @@ ministock-angular/
 | `/about` | FrontendLayout | About |
 | `/contact` | FrontendLayout | Contact |
 | `/backend` | BackendLayout | Dashboard (ตารางสินค้าจาก API) |
+| `/backend/stock` | BackendLayout | Stock (placeholder) |
+| `/backend/report` | BackendLayout | Report (placeholder) |
+| `/backend/users` | BackendLayout | Users (placeholder) |
+| `/backend/setting` | BackendLayout | Setting (placeholder) |
 | `/login` | LoginRegisterLayout | Login / Register |
 
+## สิ่งที่ต้องมี
+
+- **Node.js 22.22.3+ / 24.15+ / 26+** ตามข้อกำหนดของ Angular 22 (เครื่องที่พัฒนาใช้ Node 26)
+- npm
+- Chromium สำหรับ Playwright (เฉพาะการรัน e2e)
+
+> ไม่ต้องใช้ `NODE_OPTIONS=--openssl-legacy-provider` แล้ว เพราะ Angular 22 ใช้ esbuild/Vite ไม่ใช่ webpack 4 แบบ Angular 9
+
 ## วิธีรันเมื่อ clone โปรเจค
-
-### สิ่งที่ต้องมี
-
-- **Node.js 18 ขึ้นไป** (แนะนำ 20/22 LTS) — สคริปต์ npm ตั้งค่า `NODE_OPTIONS=--openssl-legacy-provider` ให้อัตโนมัติแล้ว เพื่อให้ Angular 9 ทำงานบน Node รุ่นใหม่ได้
-- npm (ติดมากับ Node.js)
-
-> โปรเจคนี้ใช้ Angular 9 ซึ่งเดิมรองรับแค่ Node รุ่นเก่า แต่ได้เพิ่ม workaround ไว้ในสคริปต์ npm แล้ว จึงรันบน Node 18+ ได้เลย
-
-### ขั้นตอน
 
 ```bash
 # 1. clone โปรเจค
@@ -95,15 +94,16 @@ cd ministock-angular
 # 3. ติดตั้ง dependencies
 npm install
 
-# 4. รัน dev server
+# 4. (ครั้งแรกเท่านั้น) ติดตั้ง Chromium สำหรับ Playwright
+npx playwright install chromium
+
+# 5. รัน dev server
 npm start
 ```
 
-จากนั้นเปิดเบราว์เซอร์ไปที่ **http://localhost:4200/** — แอปจะ reload อัตโนมัติเมื่อแก้ไขไฟล์
+จากนั้นเปิดเบราว์เซอร์ไปที่ **http://localhost:4200/**
 
 ### ข้อมูลเข้าสู่ระบบ (เดโม)
-
-หน้า `/login` ใช้ข้อมูลเช็คแบบ hardcode:
 
 - Email: `admin@email.com`
 - Password: `1234`
@@ -113,53 +113,32 @@ npm start
 | คำสั่ง | ความหมาย |
 |---|---|
 | `npm start` | รัน dev server ที่ `http://localhost:4200/` |
-| `npm run build` | build ลงโฟลเดอร์ `dist/` |
-| `npm run build -- --prod` | build แบบ production |
-| `npm test` | รัน unit test ผ่าน Karma |
-| `npm run lint` | ตรวจสอบโค้ดด้วย TSLint |
-| `npm run e2e` | รัน e2e test ผ่าน Protractor |
-| `ng generate component component-name` | สร้าง component ใหม่ |
+| `npm run build` | production build (esbuild) |
+| `npm run watch` | build แบบ watch (development) |
+| `npm test` | รัน unit test ด้วย Vitest |
+| `npm run lint` | ตรวจสอบโค้ดด้วย ESLint |
+| `npm run e2e` | รัน Playwright e2e (จะเริ่ม dev server ให้อัตโนมัติ) |
+| `npm run format` | format โค้ดใน `src/` ด้วย Prettier |
 
 ## API ที่ใช้
-
-ดึงรายการสินค้าจาก:
 
 ```
 GET https://www.itgenius.co.th/sandbox_api/ministockapi/public/api/products
 ```
 
-เรียกผ่าน `ProductService.getProducts()` (ไฟล์ `src/app/services/product.service.ts`)
+เรียกผ่าน `ProductService.getProducts()` ซึ่ง:
 
-## หมายเหตุเรื่อง Node เวอร์ชันใหม่
+- ขอ response เป็น `text` แล้วดึงเฉพาะ JSON array ออกมา เนื่องจาก API มี PHP deprecation warnings ปนมาก่อน/หลัง JSON
+- คืนค่า `Observable<ProductModel[]>` และคืน `[]` หาก request หรือ parse ล้มเหลว
 
-Angular 9 ใช้ webpack 4 ซึ่งไม่รองรับ OpenSSL 3 ของ Node 17+ สคริปต์ `npm start`, `npm run build`, `npm test` และ `npm run e2e` ตั้งค่า `NODE_OPTIONS=--openssl-legacy-provider` ให้อัตโนมัติผ่าน `cross-env` แล้ว จึงรันได้เลยโดยไม่ต้องตั้งค่าอะไรเพิ่ม
+## หมายเหตุ Bootstrap 6 (alpha)
 
-ถ้ารัน Angular CLI ตรงๆ (เช่น `npx ng serve`) ให้ตั้งค่า environment variable เองก่อน:
+- Bootstrap 6 ยังเป็น **pre-release** (`6.0.0-alpha.2`) — class/API อาจเปลี่ยนก่อน stable
+- ใช้ **CSS อย่างเดียว** ไม่โหลด Bootstrap JS หรือ jQuery; interaction ทั้งหมด (carousel, navbar collapse, dropdown, tabs, sidebar) ทำด้วย Angular signals
+- Responsive classes ใช้ prefix-first เช่น `md:col-4`, `md:mt-0`, `lg:d-none`
+- Class ที่ถูกถอด/เปลี่ยนใน BS6 (เช่น `btn-primary`, `dropdown-menu`, `text-white`) มี helper รองรับใน `src/styles/_compat.scss`
 
-**PowerShell (Windows):**
+## Testing
 
-```powershell
-$env:NODE_OPTIONS="--openssl-legacy-provider"
-npx ng serve
-```
-
-**Command Prompt (Windows):**
-
-```cmd
-set NODE_OPTIONS=--openssl-legacy-provider
-npx ng serve
-```
-
-**macOS / Linux:**
-
-```bash
-export NODE_OPTIONS=--openssl-legacy-provider
-npx ng serve
-```
-
-## สถานะโปรเจค
-
-- หน้า Frontend (home, about, contact) และหน้า Login/Register ใช้งานได้
-- หน้า Backend Dashboard แสดงตารางสินค้าจาก API ได้
-- หน้า Stock, Report, Users, Setting ยังเป็น placeholder
-- ระบบ Login ยังเป็น mock ไม่มี AuthService / token / route guard
+- **Unit test (Vitest):** อยู่ในไฟล์ `*.spec.ts` ข้าง component/service — ใช้ `TestBed` + `provideRouter([])` และ Vitest globals (`describe`, `it`, `expect`, `vi`)
+- **E2E (Playwright):** อยู่ใน `e2e/` — ครอบคลุม storefront, carousel, tabs, login flow, backend shell และการโหลดสินค้าจาก API จริง

@@ -1,15 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-header-front',
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './header-front.component.html',
-  styleUrls: ['./header-front.component.scss']
+  styleUrl: './header-front.component.scss',
 })
-export class HeaderFrontComponent implements OnInit {
+export class HeaderFrontComponent {
+  protected readonly menuOpen = signal(false);
 
-  constructor() { }
-
-  ngOnInit(): void {
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
   }
-
 }

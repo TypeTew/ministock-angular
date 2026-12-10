@@ -1,15 +1,23 @@
 .card {
-  width: 300px;
+  width: min(360px, 100%);
 }
 
-.auth-box{
-    padding-top: 25vh;
+.auth-box {
+  padding-top: 25vh;
 }
 
-.nav-link{
+.nav-link {
   font-weight: bold;
 }
 
-.food-logo{
+.food-logo {
   width: 100px;
+}
+
+.tab-content > .tab-pane {
+  display: none;
+}
+
+.tab-content > .tab-pane.active {
+  display: block;
 }

@@ -1,15 +1,43 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-backend-layout',
+  imports: [RouterLink, RouterOutlet],
   templateUrl: './backend-layout.component.html',
-  styleUrls: ['./backend-layout.component.scss']
+  styleUrl: './backend-layout.component.scss',
 })
-export class BackendLayoutComponent implements OnInit {
+export class BackendLayoutComponent {
+  protected readonly navbarCollapsed = signal(false);
+  protected readonly sidenavToggled = signal(false);
+  protected readonly messagesOpen = signal(false);
+  protected readonly alertsOpen = signal(false);
+  protected readonly componentsOpen = signal(false);
+  protected readonly examplePagesOpen = signal(false);
 
-  constructor() { }
-
-  ngOnInit(): void {
+  protected toggleNavbar(): void {
+    this.navbarCollapsed.update((open) => !open);
   }
 
+  protected toggleSidenav(): void {
+    this.sidenavToggled.update((open) => !open);
+  }
+
+  protected toggleMessages(): void {
+    this.messagesOpen.update((open) => !open);
+    this.alertsOpen.set(false);
+  }
+
+  protected toggleAlerts(): void {
+    this.alertsOpen.update((open) => !open);
+    this.messagesOpen.set(false);
+  }
+
+  protected toggleComponents(): void {
+    this.componentsOpen.update((open) => !open);
+  }
+
+  protected toggleExamplePages(): void {
+    this.examplePagesOpen.update((open) => !open);
+  }
 }

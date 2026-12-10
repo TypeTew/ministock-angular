@@ -1,25 +1,26 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { FrontendLayoutComponent } from './frontend-layout.component';
 
 describe('FrontendLayoutComponent', () => {
-  let component: FrontendLayoutComponent;
-  let fixture: ComponentFixture<FrontendLayoutComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ FrontendLayoutComponent ]
-    })
-    .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(FrontendLayoutComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [FrontendLayoutComponent],
+      providers: [provideRouter([])],
+    }).compileComponents();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(FrontendLayoutComponent);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should render the storefront header, outlet, and footer', () => {
+    const fixture = TestBed.createComponent(FrontendLayoutComponent);
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('app-header-front')).toBeTruthy();
+    expect(element.querySelector('router-outlet')).toBeTruthy();
+    expect(element.querySelector('app-footer-front')).toBeTruthy();
   });
 });

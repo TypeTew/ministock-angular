@@ -1,15 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-header-backend',
   templateUrl: './header-backend.component.html',
-  styleUrls: ['./header-backend.component.scss']
+  styleUrl: './header-backend.component.scss',
 })
-export class HeaderBackendComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
-}
+export class HeaderBackendComponent {}
