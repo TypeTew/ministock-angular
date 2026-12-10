@@ -1,15 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-sidebar',
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.scss']
+  styleUrl: './sidebar.component.scss',
 })
-export class SidebarComponent implements OnInit {
+export class SidebarComponent {
+  readonly sidenavToggled = input(false);
+  readonly sidenavToggle = output<void>();
 
-  constructor() { }
+  protected readonly componentsOpen = signal(false);
 
-  ngOnInit(): void {
+  protected toggleComponents(): void {
+    this.componentsOpen.update((open) => !open);
   }
 
+  protected onToggleSidenav(): void {
+    this.sidenavToggle.emit();
+  }
 }

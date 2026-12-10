@@ -1,25 +1,13 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { FooterFrontComponent } from './footer-front.component';
 
 describe('FooterFrontComponent', () => {
-  let component: FooterFrontComponent;
-  let fixture: ComponentFixture<FooterFrontComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ FooterFrontComponent ]
-    })
-    .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(FooterFrontComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [FooterFrontComponent] }).compileComponents();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(FooterFrontComponent);
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

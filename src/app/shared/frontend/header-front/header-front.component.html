@@ -1,27 +1,39 @@
-<nav class="navbar navbar-expand-md navbar-light fixed-top bg-light">
-    <div class="container">
-        <a class="navbar-brand" routerLink="">MiniStock</a>
-        <button class="navbar-toggler d-lg-none" type="button" data-toggle="collapse" data-target="#collapsibleNavId"
-            aria-controls="collapsibleNavId" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="collapsibleNavId">
-            <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link" routerLink="">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" routerLink="/about">About</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" routerLink="/contact">Contact</a>
-                </li>
-            </ul>
-            <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link" routerLink="/login">Login</a>
-                </li>
-            </ul>
-        </div>
+<nav class="navbar site-header fixed-top md:navbar-expand">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">MiniStock</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      aria-controls="collapsibleNavId"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle navigation"
+      (click)="toggleMenu()"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-collapse" id="collapsibleNavId" [class.show]="menuOpen()">
+      <ul class="navbar-nav me-auto mt-2 md:mt-0">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Home</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contact</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto mt-2 md:mt-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+        </li>
+      </ul>
     </div>
+  </div>
 </nav>

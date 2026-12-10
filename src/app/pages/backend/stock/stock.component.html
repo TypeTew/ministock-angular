@@ -1,1 +1,356 @@
-<p>stock works!</p>
+<div class="container-fluid">
+  <nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a routerLink="/backend">Dashboard</a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">Stock Management</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h1 class="h4 mb-0">Stock Management</h1>
+    <button type="button" class="btn btn-primary" (click)="toggleAddForm()">
+      <i class="fas fa-plus me-1" aria-hidden="true"></i>
+      {{ showAddForm() ? 'Cancel' : 'Add Product' }}
+    </button>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-12 sm:col-6 xl:col-3 mb-3">
+      <div class="card text-white bg-primary h-100">
+        <div class="card-body">
+          <div class="small">Total SKUs</div>
+          <div class="h3 mb-0">{{ totalSkus() }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 sm:col-6 xl:col-3 mb-3">
+      <div class="card text-white bg-success h-100">
+        <div class="card-body">
+          <div class="small">Total Units</div>
+          <div class="h3 mb-0">{{ totalUnits() }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 sm:col-6 xl:col-3 mb-3">
+      <div class="card text-dark bg-warning h-100">
+        <div class="card-body">
+          <div class="small">Low Stock (&le; 10)</div>
+          <div class="h3 mb-0">{{ lowStockCount() }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 sm:col-6 xl:col-3 mb-3">
+      <div class="card text-white bg-danger h-100">
+        <div class="card-body">
+          <div class="small">Out of Stock</div>
+          <div class="h3 mb-0">{{ outOfStockCount() }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (showAddForm()) {
+    <div class="card mb-4">
+      <div class="card-header">
+        <strong>New Stock Item</strong>
+      </div>
+      <div class="card-body">
+        @if (formError()) {
+          <div class="alert alert-danger mb-3" role="alert">{{ formError() }}</div>
+        }
+        <form (ngSubmit)="addProduct()">
+          <div class="row">
+            <div class="col-12 md:col-4 mb-3">
+              <label class="form-label" for="stockNewName">Product Name</label>
+              <input
+                id="stockNewName"
+                name="productName"
+                type="text"
+                class="form-control"
+                placeholder="e.g. Wireless Scanner"
+                [ngModel]="newName()"
+                (ngModelChange)="newName.set($event)"
+                required
+              />
+            </div>
+            <div class="col-12 md:col-4 mb-3">
+              <label class="form-label" for="stockNewBarcode">Barcode</label>
+              <input
+                id="stockNewBarcode"
+                name="productBarcode"
+                type="text"
+                class="form-control"
+                placeholder="e.g. 8850009991"
+                [ngModel]="newBarcode()"
+                (ngModelChange)="newBarcode.set($event)"
+                required
+              />
+            </div>
+            <div class="col-12 md:col-4 mb-3">
+              <label class="form-label" for="stockNewCategory">Category</label>
+              <input
+                id="stockNewCategory"
+                name="productCategory"
+                type="text"
+                class="form-control"
+                [ngModel]="newCategory()"
+                (ngModelChange)="newCategory.set($event)"
+              />
+            </div>
+            <div class="col-12 md:col-3 mb-3">
+              <label class="form-label" for="stockNewPrice">Unit Price</label>
+              <input
+                id="stockNewPrice"
+                name="productPrice"
+                type="number"
+                step="0.01"
+                min="0"
+                class="form-control"
+                [ngModel]="newPrice()"
+                (ngModelChange)="newPrice.set('' + $event)"
+              />
+            </div>
+            <div class="col-12 md:col-3 mb-3">
+              <label class="form-label" for="stockNewQty">Initial Qty</label>
+              <input
+                id="stockNewQty"
+                name="productQty"
+                type="number"
+                min="0"
+                class="form-control"
+                [ngModel]="newQty()"
+                (ngModelChange)="newQty.set($event)"
+              />
+            </div>
+            <div class="col-12 md:col-6 mb-3">
+              <label class="form-label" for="stockNewDetail">Description</label>
+              <input
+                id="stockNewDetail"
+                name="productDetail"
+                type="text"
+                class="form-control"
+                placeholder="Short specification"
+                [ngModel]="newDetail()"
+                (ngModelChange)="newDetail.set($event)"
+              />
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">Save Product</button>
+            <button type="button" class="btn btn-secondary" (click)="toggleAddForm()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  @if (selectedProduct(); as detail) {
+    <div class="card mb-4 stock-detail-card">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <strong>Product Detail — #{{ detail.id }} {{ detail.product_name }}</strong>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close product detail"
+          (click)="closeDetail()"
+        ></button>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-12 md:col-4 mb-2">
+            <span class="text-muted small d-block">Barcode</span>
+            <strong>{{ detail.product_barcode }}</strong>
+          </div>
+          <div class="col-12 md:col-4 mb-2">
+            <span class="text-muted small d-block">Category</span>
+            <span class="badge rounded-pill badge-info">{{ detail.product_category }}</span>
+          </div>
+          <div class="col-12 md:col-4 mb-2">
+            <span class="text-muted small d-block">Date Added</span>
+            <strong>{{ detail.product_date }}</strong>
+          </div>
+          <div class="col-12 md:col-4 mb-2">
+            <span class="text-muted small d-block">Price</span>
+            <strong>{{ detail.product_price }}</strong>
+          </div>
+          <div class="col-12 md:col-4 mb-2">
+            <span class="text-muted small d-block">Quantity in Stock</span>
+            <strong>{{ detail.product_qty }}</strong>
+          </div>
+          <div class="col-12 md:col-12 mt-2">
+            <span class="text-muted small d-block">Description</span>
+            <p class="mb-0">{{ detail.product_detail }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row align-items-end">
+        <div class="col-12 md:col-5 mb-3 md:mb-0">
+          <label class="form-label" for="stockSearch">Search Inventory</label>
+          <input
+            id="stockSearch"
+            type="search"
+            class="form-control"
+            placeholder="Search by name, barcode, or description..."
+            [ngModel]="searchTerm()"
+            (ngModelChange)="searchTerm.set($event)"
+          />
+        </div>
+        <div class="col-12 md:col-3 mb-3 md:mb-0">
+          <label class="form-label" for="stockCategoryFilter">Category</label>
+          <select
+            id="stockCategoryFilter"
+            class="form-select"
+            [ngModel]="selectedCategory()"
+            (ngModelChange)="selectedCategory.set($event)"
+          >
+            <option value="all">All Categories</option>
+            @for (cat of categories(); track cat) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-12 md:col-4">
+          <span class="form-label d-block">Stock Status</span>
+          <div class="d-flex flex-wrap gap-1" role="group" aria-label="Filter by stock status">
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-secondary"
+              [class.active]="stockFilter() === 'all'"
+              (click)="setStockFilter('all')"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-secondary"
+              [class.active]="stockFilter() === 'in-stock'"
+              (click)="setStockFilter('in-stock')"
+            >
+              In Stock
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-secondary"
+              [class.active]="stockFilter() === 'low-stock'"
+              (click)="setStockFilter('low-stock')"
+            >
+              Low
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-secondary"
+              [class.active]="stockFilter() === 'out-of-stock'"
+              (click)="setStockFilter('out-of-stock')"
+            >
+              Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Barcode</th>
+          <th scope="col">Product</th>
+          <th scope="col">Category</th>
+          <th scope="col">Price</th>
+          <th scope="col">Qty</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (isLoading()) {
+          <tr>
+            <td colspan="8" class="text-center py-4">Loading stock inventory...</td>
+          </tr>
+        } @else {
+          @for (item of filteredProducts(); track item.id) {
+            <tr>
+              <td>{{ item.id }}</td>
+              <td>
+                <code>{{ item.product_barcode }}</code>
+              </td>
+              <td>
+                <div class="fw-semibold">{{ item.product_name }}</div>
+                <div class="small text-muted">{{ item.product_detail | slice: 0 : 45 }}</div>
+              </td>
+              <td>
+                <span class="badge rounded-pill badge-secondary">{{ item.product_category }}</span>
+              </td>
+              <td>{{ item.product_price }}</td>
+              <td>
+                <div class="d-flex align-items-center gap-1">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-secondary qty-btn"
+                    [attr.aria-label]="'Decrease quantity for ' + item.product_name"
+                    (click)="adjustQty(item, -1)"
+                  >
+                    -
+                  </button>
+                  <span class="qty-value">{{ item.product_qty }}</span>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-secondary qty-btn"
+                    [attr.aria-label]="'Increase quantity for ' + item.product_name"
+                    (click)="adjustQty(item, 1)"
+                  >
+                    +
+                  </button>
+                </div>
+              </td>
+              <td>
+                @if (item.product_qty === 0) {
+                  <span class="badge rounded-pill badge-danger">Out of Stock</span>
+                } @else if (item.product_qty <= 10) {
+                  <span class="badge rounded-pill badge-warning">Low Stock</span>
+                } @else {
+                  <span class="badge rounded-pill badge-success">In Stock</span>
+                }
+              </td>
+              <td>
+                <div class="d-flex flex-wrap gap-1">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-info"
+                    [attr.aria-label]="'View ' + item.product_name"
+                    (click)="viewProduct(item)"
+                  >
+                    <i class="fas fa-eye" aria-hidden="true"></i> View
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-danger"
+                    [attr.aria-label]="'Delete ' + item.product_name"
+                    (click)="deleteProduct(item.id)"
+                  >
+                    <i class="fas fa-trash-alt" aria-hidden="true"></i> Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="text-center py-4">No matching stock items found.</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

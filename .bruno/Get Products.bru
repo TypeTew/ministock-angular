@@ -1,0 +1,28 @@
+meta {
+  name: Get Products
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/products
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Response contains JSON array of products", function() {
+    const raw = typeof res.getBody() === "string" ? res.getBody() : JSON.stringify(res.getBody());
+    const start = raw.indexOf("[{");
+    expect(start).to.be.above(-1);
+    const end = raw.lastIndexOf("}]");
+    const items = JSON.parse(raw.slice(start, end + 2));
+    expect(items).to.be.an("array");
+    expect(items.length).to.be.above(0);
+    expect(items[0]).to.have.property("product_name");
+  });
+}

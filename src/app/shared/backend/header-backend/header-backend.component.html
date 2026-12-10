@@ -1,1 +1,146 @@
-<p>header-backend works!</p>
+<nav class="navbar navbar-dark bg-dark fixed-top" id="mainNav">
+  <a class="navbar-brand" routerLink="/backend">MiniStock</a>
+  <button
+    class="navbar-toggler"
+    type="button"
+    aria-controls="navbarResponsive"
+    [attr.aria-expanded]="navbarCollapsed()"
+    aria-label="Toggle navigation"
+    (click)="toggleNavbar()"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="navbar-collapse" id="navbarResponsive" [class.show]="navbarCollapsed()">
+    <ng-content></ng-content>
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item dropdown" [class.show]="messagesOpen()">
+        <button
+          type="button"
+          class="nav-link dropdown-toggle me-2"
+          id="messagesDropdown"
+          aria-label="Messages"
+          aria-haspopup="true"
+          [attr.aria-expanded]="messagesOpen()"
+          (click)="toggleMessages()"
+        >
+          <i class="fas fa-fw fa-envelope" aria-hidden="true"></i>
+          <span class="lg:d-none">
+            Messages
+            <span class="badge rounded-pill badge-primary">3 New</span>
+          </span>
+          <span class="indicator text-primary d-none lg:d-block">
+            <i class="fas fa-fw fa-circle" aria-hidden="true"></i>
+          </span>
+        </button>
+        <div class="dropdown-menu" [class.show]="messagesOpen()">
+          <div class="dropdown-header dropdown-header-actions">
+            <span>New Messages:</span>
+            <button
+              type="button"
+              class="btn-close"
+              aria-label="Close messages"
+              (click)="closeMessages()"
+            ></button>
+          </div>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" routerLink="/backend/stock" (click)="closeMessages()">
+            <strong>Warehouse Team</strong>
+            <span class="small float-end text-muted">09:30 AM</span>
+            <div class="dropdown-message small">
+              Incoming electronic stock batch has been verified and updated.
+            </div>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" routerLink="/backend/report" (click)="closeMessages()">
+            <strong>Inventory System</strong>
+            <span class="small float-end text-muted">08:45 AM</span>
+            <div class="dropdown-message small">
+              Weekly stock valuation and low-stock summary report is ready.
+            </div>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item small" routerLink="/backend/report" (click)="closeMessages()"
+            >View all messages</a
+          >
+        </div>
+      </li>
+      <li class="nav-item dropdown" [class.show]="alertsOpen()">
+        <button
+          type="button"
+          class="nav-link dropdown-toggle me-2"
+          id="alertsDropdown"
+          aria-label="Alerts"
+          aria-haspopup="true"
+          [attr.aria-expanded]="alertsOpen()"
+          (click)="toggleAlerts()"
+        >
+          <i class="fas fa-fw fa-bell" aria-hidden="true"></i>
+          <span class="lg:d-none">
+            Alerts
+            <span class="badge rounded-pill badge-warning">2 New</span>
+          </span>
+          <span class="indicator text-warning d-none lg:d-block">
+            <i class="fas fa-fw fa-circle" aria-hidden="true"></i>
+          </span>
+        </button>
+        <div class="dropdown-menu" [class.show]="alertsOpen()">
+          <div class="dropdown-header dropdown-header-actions">
+            <span>New Alerts:</span>
+            <button
+              type="button"
+              class="btn-close"
+              aria-label="Close alerts"
+              (click)="closeAlerts()"
+            ></button>
+          </div>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" routerLink="/backend/stock" (click)="closeAlerts()">
+            <span class="text-warning">
+              <strong
+                ><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Low Stock</strong
+              >
+            </span>
+            <span class="small float-end text-muted">10:15 AM</span>
+            <div class="dropdown-message small">
+              Check items approaching the minimum stock replenishment threshold.
+            </div>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" routerLink="/backend" (click)="closeAlerts()">
+            <span class="text-success">
+              <strong><i class="fas fa-arrow-up" aria-hidden="true"></i> API Online</strong>
+            </span>
+            <span class="small float-end text-muted">08:00 AM</span>
+            <div class="dropdown-message small">
+              Product catalog synchronization service is online.
+            </div>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item small" routerLink="/backend/report" (click)="closeAlerts()"
+            >View all alerts</a
+          >
+        </div>
+      </li>
+      <li class="nav-item">
+        <form class="d-flex my-2 lg:my-0 me-2" (submit)="$event.preventDefault()">
+          <div class="input-group">
+            <input
+              class="form-control"
+              type="search"
+              placeholder="Search for..."
+              aria-label="Search"
+            />
+            <button class="btn btn-primary" type="submit" aria-label="Search">
+              <i class="fas fa-search" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
+      </li>
+      <li class="nav-item">
+        <button type="button" class="nav-link" (click)="logout()">
+          Admin <i class="fas fa-sign-out-alt ms-2" aria-hidden="true"></i> Logout
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>

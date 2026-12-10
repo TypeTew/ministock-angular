@@ -1,1 +1,175 @@
-<p>report works!</p>
+<div class="container-fluid">
+  <nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a routerLink="/backend">Dashboard</a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">Inventory Report</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h1 class="h4 mb-0">Inventory &amp; Valuation Report</h1>
+    <a routerLink="/backend/stock" class="btn btn-outline-primary btn-sm">
+      <i class="fas fa-boxes-stacked me-1" aria-hidden="true"></i> Go to Stock Management
+    </a>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-12 sm:col-6 xl:col-3 mb-3">
+      <div class="card text-white bg-primary h-100">
+        <div class="card-body">
+          <div class="small">Total SKUs</div>
+          <div class="h3 mb-0">{{ totalSkus() }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 sm:col-6 xl:col-3 mb-3">
+      <div class="card text-white bg-success h-100">
+        <div class="card-body">
+          <div class="small">Total Stock Units</div>
+          <div class="h3 mb-0">{{ totalUnits() | number }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 sm:col-6 xl:col-3 mb-3">
+      <div class="card text-dark bg-info h-100">
+        <div class="card-body">
+          <div class="small">Estimated Inventory Value</div>
+          <div class="h3 mb-0">{{ totalValue() | number: '1.2-2' }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 sm:col-6 xl:col-3 mb-3">
+      <div class="card text-dark bg-warning h-100">
+        <div class="card-body">
+          <div class="small">Items &le; {{ threshold() }} Units</div>
+          <div class="h3 mb-0">{{ lowStockItems().length }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 lg:col-6 mb-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <strong>Valuation by Category</strong>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">SKUs</th>
+                  <th scope="col">Units</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (isLoading()) {
+                  <tr>
+                    <td colspan="5" class="text-center py-4">Calculating category breakdown...</td>
+                  </tr>
+                } @else {
+                  @for (cat of categorySummary(); track cat.category) {
+                    <tr>
+                      <td>
+                        <span class="badge rounded-pill badge-secondary">{{ cat.category }}</span>
+                      </td>
+                      <td>{{ cat.skuCount }}</td>
+                      <td>{{ cat.totalQty | number }}</td>
+                      <td>{{ cat.totalValue | number: '1.2-2' }}</td>
+                      <td>
+                        <div class="d-flex align-items-center gap-2">
+                          <progress
+                            class="category-meter"
+                            [value]="cat.sharePercent"
+                            max="100"
+                            [attr.aria-label]="cat.category + ' value share'"
+                          ></progress>
+                          <span class="small text-muted">{{ cat.sharePercent }}%</span>
+                        </div>
+                      </td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="5" class="text-center py-4">No category data available.</td>
+                    </tr>
+                  }
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 lg:col-6 mb-4">
+      <div class="card h-100">
+        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <strong>Low-Stock Replenishment Alert</strong>
+          <div class="d-flex align-items-center gap-1" role="group" aria-label="Stock threshold">
+            <span class="small text-muted me-1">Threshold:</span>
+            @for (opt of thresholdOptions; track opt) {
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary"
+                [class.active]="threshold() === opt"
+                (click)="setThreshold(opt)"
+              >
+                &le; {{ opt }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Product</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Remaining Qty</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (isLoading()) {
+                  <tr>
+                    <td colspan="4" class="text-center py-4">Checking stock levels...</td>
+                  </tr>
+                } @else {
+                  @for (item of lowStockItems(); track item.id) {
+                    <tr>
+                      <td>{{ item.id }}</td>
+                      <td>{{ item.product_name }}</td>
+                      <td>{{ item.product_category }}</td>
+                      <td>
+                        @if (item.product_qty === 0) {
+                          <span class="badge rounded-pill badge-danger">0 (Out)</span>
+                        } @else {
+                          <span class="badge rounded-pill badge-warning">{{
+                            item.product_qty
+                          }}</span>
+                        }
+                      </td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="4" class="text-center py-4">
+                        All items are above {{ threshold() }} units.
+                      </td>
+                    </tr>
+                  }
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,15 +1,47 @@
 .card {
-  width: 300px;
+  width: min(360px, 100%);
 }
 
-.auth-box{
-    padding-top: 25vh;
+.auth-box {
+  padding-top: 25vh;
 }
 
-.nav-link{
+.nav-link {
   font-weight: bold;
 }
 
-.food-logo{
+.food-logo {
   width: 100px;
+}
+
+.tab-content > .tab-pane {
+  display: none;
+}
+
+.tab-content > .tab-pane.active {
+  display: block;
+}
+
+.debug-panel {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  background-color: #f8f9fa;
+  border: 1px dashed #ced4da;
+  border-radius: 0.5rem;
+}
+
+.debug-panel h6 {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.debug-panel p {
+  margin-bottom: 0.125rem;
+}
+
+.debug-panel pre {
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

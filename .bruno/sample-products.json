@@ -1,0 +1,38 @@
+[
+  {
+    "id": 68,
+    "product_detail": "prasan2",
+    "product_name": "prasan2",
+    "product_barcode": "1000",
+    "product_qty": 10,
+    "product_price": "100.00",
+    "product_date": "2023-07-29",
+    "product_image": "noimg.jpg",
+    "product_category": "electronic",
+    "product_status": 1
+  },
+  {
+    "id": 69,
+    "product_detail": "Wireless Mouse 2.4GHz",
+    "product_name": "Logitech M185",
+    "product_barcode": "8850001002",
+    "product_qty": 25,
+    "product_price": "490.00",
+    "product_date": "2026-12-10",
+    "product_image": "noimg.jpg",
+    "product_category": "electronic",
+    "product_status": 1
+  },
+  {
+    "id": 70,
+    "product_detail": "Mechanical Keyboard Blue Switch",
+    "product_name": "Keychron K2",
+    "product_barcode": "8850001003",
+    "product_qty": 8,
+    "product_price": "2990.00",
+    "product_date": "2026-12-10",
+    "product_image": "noimg.jpg",
+    "product_category": "electronic",
+    "product_status": 1
+  }
+]

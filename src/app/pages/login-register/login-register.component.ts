@@ -1,42 +1,42 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { JsonPipe } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+
+type AuthTab = 'login' | 'register';
 
 @Component({
   selector: 'app-login-register',
+  imports: [FormsModule, RouterLink, JsonPipe],
   templateUrl: './login-register.component.html',
-  styleUrls: ['./login-register.component.scss']
+  styleUrl: './login-register.component.scss',
 })
-export class LoginRegisterComponent implements OnInit {
+export class LoginRegisterComponent {
+  private readonly router = inject(Router);
 
-  //ตัวแปร
-  message:string ="Hello Angular";
-
-  profile ={
-    "name":"xxx",
-    "tel":"08343434",
-    "gender":"Male",
+  protected readonly activeTab = signal<AuthTab>('login');
+  protected readonly message = 'Hello Angular';
+  protected readonly profile = {
+    name: 'xxx',
+    tel: '08343434',
+    gender: 'Male',
   };
 
-  //2 Ways DataBinding
-  userData = {
-    "email":"",
-    "password":"",
+  protected userData: { email: string; password: string } = {
+    email: '',
+    password: '',
+  };
+
+  protected setTab(tab: AuthTab): void {
+    this.activeTab.set(tab);
   }
 
-  //ตัวแปร object
-  constructor(private router:Router) { }
-
-  ngOnInit(): void {
-  }
-
-  submitLogin(){
-    // alert("Hey Angluar");
-    if(this.userData.email == "admin@email.com" && this.userData.password == "1234"){
-      alert("Login Success");
-      this.router.navigate(["backend"]);
-    }else{
-      alert("Login Fail");
+  protected submitLogin(): void {
+    if (this.userData.email.trim() === 'admin@email.com' && this.userData.password === '1234') {
+      this.router.navigate(['backend']);
+      return;
     }
-  }
 
+    alert('Login Fail');
+  }
 }

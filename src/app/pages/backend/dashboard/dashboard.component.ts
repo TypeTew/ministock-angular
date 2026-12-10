@@ -1,23 +1,20 @@
-import { Component, OnInit } from '@angular/core';
-import { ProductService} from '../../../services/product.service'
+import { SlicePipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { ProductModel } from '../../../models/product.model';
+import { ProductService } from '../../../services/product.service';
 
 @Component({
   selector: 'app-dashboard',
+  imports: [RouterLink, SlicePipe],
   templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss']
+  styleUrl: './dashboard.component.scss',
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent {
+  private readonly productService = inject(ProductService);
 
-
-  //สร้างตัวแปรมารับค่าจาก api
-  dataProduct:any =[]
-  
-  constructor(public api:ProductService) { }
-
-  ngOnInit(): void {
-    this.api.getProducts().subscribe((data: {}) => {
-      console.log(data);
-      this.dataProduct = data;
-    })
-  }
+  protected readonly dataProduct = toSignal(this.productService.getProducts(), {
+    initialValue: [] as ProductModel[],
+  });
 }
