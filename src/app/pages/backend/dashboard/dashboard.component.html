@@ -89,7 +89,8 @@
             <td>{{ p.product_price }}</td>
             <td>{{ p.product_qty }}</td>
             <td style="width: 300px">
-              <a routerLink="/backend" class="btn btn-info"><i class="fas fa-eye"></i> View</a
+              <a [routerLink]="['/backend/product', p.id]" class="btn btn-info"
+                ><i class="fas fa-eye"></i> View</a
               >&nbsp;
               <a routerLink="/backend" class="btn btn-warning"><i class="fas fa-edit"></i> Edit</a
               >&nbsp;

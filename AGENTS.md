@@ -22,7 +22,7 @@ ministock-angular/
 │   │   │   └── login-register-layout/
 │   │   ├── pages/                # หน้าจอ แยกตามพื้นที่
 │   │   │   ├── frontend/             # home, about, contact
-│   │   │   ├── backend/              # dashboard, stock, report, users, setting
+│   │   │   ├── backend/              # dashboard, product-detail, stock, report, users, setting
 │   │   │   └── login-register/
 │   │   ├── shared/               # component ที่ใช้ร่วมกัน
 │   │   │   ├── frontend/             # header-front, footer-front

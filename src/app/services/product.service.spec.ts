@@ -53,4 +53,44 @@ describe('ProductService', () => {
 
     expect(result).toEqual([]);
   });
+
+  it('should get a product by id', () => {
+    const product: ProductModel = {
+      id: 68,
+      product_detail: 'Detail',
+      product_name: 'Test',
+      product_barcode: '123',
+      product_qty: 5,
+      product_price: '100.00',
+      product_date: '2026-01-01',
+      product_image: 'noimg.jpg',
+      product_category: 'electronic',
+      product_status: 1,
+    };
+
+    let result: ProductModel | null | undefined;
+    service.getProductById('68').subscribe((value) => (result = value));
+
+    const request = httpMock.expectOne(
+      'https://www.itgenius.co.th/sandbox_api/ministockapi/public/api/product/68',
+    );
+    expect(request.request.method).toBe('GET');
+    expect(request.request.responseType).toBe('text');
+
+    request.flush(JSON.stringify([product]));
+
+    expect(result).toEqual(product);
+  });
+
+  it('should return null when a product is not found', () => {
+    let result: ProductModel | null | undefined;
+    service.getProductById('999').subscribe((value) => (result = value));
+
+    const request = httpMock.expectOne(
+      'https://www.itgenius.co.th/sandbox_api/ministockapi/public/api/product/999',
+    );
+    request.flush('[]');
+
+    expect(result).toBeNull();
+  });
 });

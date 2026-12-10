@@ -1,5 +1,18 @@
 import { expect, test } from '@playwright/test';
 
+const productDetailFixture = {
+  id: 999,
+  product_detail: 'Mock detail',
+  product_name: 'Mock Detail Product',
+  product_barcode: '1234567890',
+  product_qty: 7,
+  product_price: '42.00',
+  product_date: '2026-01-01',
+  product_image: 'noimg.jpg',
+  product_category: 'electronic',
+  product_status: 1,
+};
+
 test.describe('storefront', () => {
   test('loads and navigates between pages', async ({ page }) => {
     await page.goto('/');
@@ -306,5 +319,62 @@ test.describe('products API', () => {
     await expect(rows).toHaveCount(1);
     await expect(rows.first()).toContainText('Mock Product');
     await expect(rows.first()).toContainText('42.00');
+  });
+
+  test('product detail page renders the requested product', async ({ page }) => {
+    await page.route('**/api/product/999', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json; charset=UTF-8',
+        body:
+          '<br /><b>Deprecated</b>: warning<br />' +
+          JSON.stringify([productDetailFixture]) +
+          '<br />',
+      });
+    });
+
+    await page.goto('/backend/product/999');
+
+    await expect(page.getByRole('heading', { name: 'Mock Detail Product' })).toBeVisible();
+    await expect(page.locator('dd').filter({ hasText: '1234567890' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Back to Dashboard/ })).toBeVisible();
+  });
+
+  test('product detail page shows not found for a missing product', async ({ page }) => {
+    await page.route('**/api/product/999', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json; charset=UTF-8',
+        body: '[]',
+      });
+    });
+
+    await page.goto('/backend/product/999');
+
+    await expect(page.getByText('Product not found.')).toBeVisible();
+  });
+
+  test('dashboard View link opens the product detail page', async ({ page }) => {
+    await page.route('**/api/products', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json; charset=UTF-8',
+        body: JSON.stringify([productDetailFixture]),
+      });
+    });
+
+    await page.route('**/api/product/999', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json; charset=UTF-8',
+        body: JSON.stringify([productDetailFixture]),
+      });
+    });
+
+    await page.goto('/backend');
+    await page.locator('tbody').getByRole('link', { name: 'View' }).first().click();
+
+    await expect(page).toHaveURL(/\/backend\/product\/999$/);
+    await expect(page.getByRole('heading', { name: 'Mock Detail Product' })).toBeVisible();
   });
 });

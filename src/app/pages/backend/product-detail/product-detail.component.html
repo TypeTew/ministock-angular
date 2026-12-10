@@ -1,0 +1,66 @@
+<div class="container-fluid">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a routerLink="/backend">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item active">Product Detail</li>
+  </ol>
+
+  @if (productResource.isLoading()) {
+    <div class="alert alert-info">Loading product...</div>
+  } @else if (productResource.error()) {
+    <div class="alert alert-danger">Unable to load product.</div>
+  } @else if (productResource.value(); as product) {
+    <div class="card overflow-hidden">
+      <div class="row">
+        <div class="col-12 md:col-4 p-3">
+          <img
+            [src]="productImage(product.product_image)"
+            [alt]="product.product_name"
+            class="product-image"
+          />
+        </div>
+        <div class="col-12 md:col-8">
+          <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h1 class="h3 mb-0">{{ product.product_name }}</h1>
+              @if (product.product_status === 1) {
+                <span class="badge badge-primary">Active</span>
+              } @else {
+                <span class="badge badge-warning">Inactive</span>
+              }
+            </div>
+
+            <p class="text-muted">{{ product.product_detail || 'No description' }}</p>
+
+            <dl class="row mb-4">
+              <dt class="col-12 sm:col-4">Product ID</dt>
+              <dd class="col-12 sm:col-8">{{ product.id }}</dd>
+
+              <dt class="col-12 sm:col-4">Barcode</dt>
+              <dd class="col-12 sm:col-8">{{ product.product_barcode }}</dd>
+
+              <dt class="col-12 sm:col-4">Price</dt>
+              <dd class="col-12 sm:col-8">{{ product.product_price }}</dd>
+
+              <dt class="col-12 sm:col-4">Quantity</dt>
+              <dd class="col-12 sm:col-8">{{ product.product_qty }}</dd>
+
+              <dt class="col-12 sm:col-4">Category</dt>
+              <dd class="col-12 sm:col-8">{{ product.product_category }}</dd>
+
+              <dt class="col-12 sm:col-4">Date</dt>
+              <dd class="col-12 sm:col-8">{{ product.product_date }}</dd>
+            </dl>
+
+            <a routerLink="/backend" class="btn btn-primary">
+              <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-warning">Product not found.</div>
+  }
+</div>

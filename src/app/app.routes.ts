@@ -3,6 +3,7 @@ import { BackendLayoutComponent } from './layouts/backend-layout/backend-layout.
 import { FrontendLayoutComponent } from './layouts/frontend-layout/frontend-layout.component';
 import { LoginRegisterLayoutComponent } from './layouts/login-register-layout/login-register-layout.component';
 import { DashboardComponent } from './pages/backend/dashboard/dashboard.component';
+import { ProductDetailComponent } from './pages/backend/product-detail/product-detail.component';
 import { ReportComponent } from './pages/backend/report/report.component';
 import { SettingComponent } from './pages/backend/setting/setting.component';
 import { StockComponent } from './pages/backend/stock/stock.component';
@@ -27,6 +28,7 @@ export const routes: Routes = [
     component: BackendLayoutComponent,
     children: [
       { path: '', component: DashboardComponent },
+      { path: 'product/:id', component: ProductDetailComponent },
       { path: 'stock', component: StockComponent },
       { path: 'report', component: ReportComponent },
       { path: 'users', component: UsersComponent },

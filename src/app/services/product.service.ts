@@ -16,6 +16,15 @@ export class ProductService {
     );
   }
 
+  getProductById(id: string): Observable<ProductModel | null> {
+    return this.http
+      .get(`${this.apiUrl}product/${encodeURIComponent(id)}`, { responseType: 'text' })
+      .pipe(
+        map((response) => this.parseProducts(response)[0] ?? null),
+        catchError(() => of<ProductModel | null>(null)),
+      );
+  }
+
   /**
    * The sandbox API sometimes prepends/appends PHP deprecation warnings to the
    * JSON body. Those warnings can contain square brackets (for example

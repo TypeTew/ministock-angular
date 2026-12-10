@@ -109,6 +109,7 @@ GET https://www.itgenius.co.th/sandbox_api/ministockapi/public/api/product/68
 - `id` ที่มีอยู่ เช่น `65`, `68` → คืนสินค้านั้น
 - `id` ที่ไม่มี เช่น `1`, `999`, `abc` → คืน `[]`
 - Path คูณ `/products/{id}` (plural) **ไม่มี** — จะเป็นหน้า Page Not Found
+- Angular page: `/backend/product/:id` → `ProductDetailComponent` เรียกผ่าน `ProductService.getProductById()`
 
 ---
 

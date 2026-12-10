@@ -38,7 +38,7 @@ ministock-angular/
 │   │   │   └── login-register-layout/
 │   │   ├── pages/                # หน้าจอต่างๆ
 │   │   │   ├── frontend/             # home, about, contact
-│   │   │   ├── backend/              # dashboard, stock, report, users, setting
+│   │   │   ├── backend/              # dashboard, product-detail, stock, report, users, setting
 │   │   │   └── login-register/
 │   │   ├── shared/               # component ที่ใช้ร่วมกัน
 │   │   │   ├── frontend/             # header-front, footer-front
@@ -68,6 +68,7 @@ ministock-angular/
 | `/about` | FrontendLayout | About |
 | `/contact` | FrontendLayout | Contact |
 | `/backend` | BackendLayout | Dashboard (ตารางสินค้าจาก API) |
+| `/backend/product/:id` | BackendLayout | Product Detail (เรียก `GET /product/{id}`) |
 | `/backend/stock` | BackendLayout | Stock (placeholder) |
 | `/backend/report` | BackendLayout | Report (placeholder) |
 | `/backend/users` | BackendLayout | Users (placeholder) |
@@ -149,10 +150,14 @@ npm start
 GET https://www.itgenius.co.th/sandbox_api/ministockapi/public/api/products
 ```
 
-เรียกผ่าน `ProductService.getProducts()` ซึ่ง:
+เรียกผ่าน `ProductService` ซึ่ง:
 
+- `getProducts()` → `GET /products`
+- `getProductById(id)` → `GET /product/{id}` สำหรับหน้า Product Detail
 - ขอ response เป็น `text` แล้วดึงเฉพาะ JSON array ออกมา เนื่องจาก API มี PHP deprecation warnings ปนมาก่อน/หลัง JSON
-- คืนค่า `Observable<ProductModel[]>` และคืน `[]` หาก request หรือ parse ล้มเหลว
+- คืนค่า `Observable<ProductModel[]>` / `Observable<ProductModel | null>` และคืน array ว่างหรือ `null` หาก request หรือ parse ล้มเหลว
+
+> หน้า Product Detail ใช้ `GET /product/{id}` ของ sandbox นี้ (ตัวพิมพ์เล็ก) — ส่วน `GET /api/Product/{id}` (พิมพ์ใหญ่) เป็น route ของ .NET API ในคอร์สใหม่ ซึ่งเป็นคนละ backend
 
 ## หมายเหตุ Bootstrap 6 (alpha)
 
@@ -165,4 +170,4 @@ GET https://www.itgenius.co.th/sandbox_api/ministockapi/public/api/products
 ## Testing
 
 - **Unit test (Vitest):** อยู่ในไฟล์ `*.spec.ts` ข้าง component/service — ใช้ `TestBed` + `provideRouter([])` และ Vitest globals (`describe`, `it`, `expect`, `vi`)
-- **E2E (Playwright):** อยู่ใน `e2e/` — ครอบคลุม storefront, carousel (ปุ่ม/indicator), tabs, login (สำเร็จ/ผิด), debug binding, Back to Home, backend shell, admin navbar responsive, header/sidebar layout, submenu ใต้เมนูแม่, placeholder routes, wildcard redirect, การโหลดสินค้าจาก API จริง และ mocked API ที่มี PHP warnings ปน JSON
+- **E2E (Playwright):** อยู่ใน `e2e/` — ครอบคลุม storefront, carousel (ปุ่ม/indicator), tabs, login (สำเร็จ/ผิด), debug binding, Back to Home, backend shell, admin navbar responsive, header/sidebar layout, submenu ใต้เมนูแม่, placeholder routes, wildcard redirect, Product Detail (โหลด/ไม่พบ/กด View จาก Dashboard), การโหลดสินค้าจาก API จริง และ mocked API ที่มี PHP warnings ปน JSON
