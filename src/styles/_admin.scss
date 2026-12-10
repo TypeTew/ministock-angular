@@ -4,8 +4,10 @@
  * (this also makes the styles reach the routed dashboard child component).
  */
 .backend-shell {
+  --admin-header-height: 64px;
+
   overflow-x: hidden;
-  padding-top: 56px;
+  padding-top: var(--admin-header-height);
 
   .content-wrapper {
     padding-top: 1rem;
@@ -168,6 +170,10 @@
       flex-direction: row;
       align-items: center;
     }
+
+    #mainNav .navbar-collapse .navbar-nav.ms-auto > .nav-item.dropdown > .nav-link:after {
+      content: none;
+    }
   }
 
   .navbar-dark .navbar-brand {
@@ -183,7 +189,13 @@
   }
 
   .navbar-brand {
+    padding-inline: 1rem;
     font-weight: bold;
+  }
+
+  #mainNav .navbar-toggler {
+    order: -1;
+    margin-inline-end: 0.5rem;
   }
 
   .navbar-dark .navbar-toggler {
@@ -193,13 +205,24 @@
   }
 
   @media (min-width: 992px) {
+    #mainNav {
+      height: var(--admin-header-height);
+      flex-wrap: nowrap;
+    }
+
     #mainNav .navbar-brand {
       width: 250px;
       font-size: 24px;
       font-weight: bold;
     }
 
+    #mainNav .navbar-toggler {
+      display: none;
+    }
+
     #mainNav .navbar-collapse {
+      flex-basis: auto;
+      flex-grow: 1;
       overflow: visible;
       max-height: none;
     }
@@ -209,7 +232,8 @@
       top: 0;
       left: 0;
       flex-direction: column;
-      margin-top: 56px;
+      margin-top: var(--admin-header-height);
+      padding-top: 0.5rem;
     }
 
     #mainNav .navbar-collapse .navbar-sidenav > .nav-item {
@@ -275,7 +299,7 @@
 
   @media (min-width: 992px) {
     #mainNav.fixed-top .navbar-sidenav {
-      height: 100vh;
+      height: calc(100vh - var(--admin-header-height));
     }
 
     #mainNav.fixed-top .sidenav-toggler {
@@ -284,7 +308,7 @@
       left: 0;
       display: flex;
       flex-direction: column;
-      margin-top: calc(100vh - 56px);
+      margin-top: calc(100vh - var(--admin-header-height));
     }
 
     #mainNav.fixed-top .sidenav-toggler > .nav-item {

@@ -70,6 +70,26 @@ test('dashboard loads product rows from the sandbox API', async ({ page }) => {
   await expect(rows.first()).not.toContainText('No products found.');
 });
 
+test('admin navbar shows the mobile toggler only below desktop width', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/backend');
+
+  const toggler = page.locator('#mainNav .navbar-toggler');
+  const collapse = page.locator('#mainNav .navbar-collapse');
+
+  await expect(toggler).toBeHidden();
+  await expect(collapse).toBeVisible();
+
+  await page.setViewportSize({ width: 900, height: 800 });
+  await page.waitForTimeout(200);
+
+  await expect(toggler).toBeVisible();
+  await expect(collapse).toBeHidden();
+
+  await toggler.click();
+  await expect(collapse).toBeVisible();
+});
+
 test('frontend navbar collapses on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/');

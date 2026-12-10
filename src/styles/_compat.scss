@@ -216,6 +216,12 @@
   }
 }
 
+.breadcrumb-item + .breadcrumb-item::before {
+  padding-inline: 0.5rem;
+  color: #6c757d;
+  content: '/';
+}
+
 .clearfix::after {
   display: block;
   clear: both;
