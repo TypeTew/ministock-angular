@@ -81,6 +81,26 @@ test('frontend navbar collapses on mobile', async ({ page }) => {
   await expect(collapse).toBeVisible();
 });
 
+test('sidebar submenu expands below its parent item', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/backend');
+
+  const parent = page.locator('.navbar-sidenav > .nav-item').filter({ hasText: 'Components' });
+  await parent.locator('button.nav-link').click();
+
+  const button = parent.locator('button.nav-link');
+  const submenu = parent.locator('.sidenav-second-level');
+  await expect(submenu).toBeVisible();
+
+  const buttonBox = await button.boundingBox();
+  const submenuBox = await submenu.boundingBox();
+  const navItemDisplay = await parent.evaluate((element) => getComputedStyle(element).display);
+
+  expect(navItemDisplay).toBe('block');
+  expect(submenuBox!.y).toBeGreaterThanOrEqual(buttonBox!.y + buttonBox!.height - 1);
+  expect(Math.abs(submenuBox!.x - buttonBox!.x)).toBeLessThan(20);
+});
+
 test('backend layout uses the fixed sidebar at desktop width', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/backend');

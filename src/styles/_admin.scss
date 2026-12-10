@@ -80,10 +80,16 @@
     padding-left: 0;
   }
 
+  #mainNav .navbar-sidenav > .nav-item {
+    display: block;
+  }
+
   #mainNav .navbar-collapse .navbar-sidenav .sidenav-second-level > li > a,
   #mainNav .navbar-collapse .navbar-sidenav .sidenav-third-level > li > a {
     display: block;
     padding: 0.5em 0;
+    color: #fff;
+    text-decoration: none;
   }
 
   #mainNav .navbar-collapse .navbar-sidenav .sidenav-second-level > li > a:focus,
@@ -232,7 +238,7 @@
     }
 
     #mainNav .navbar-collapse .navbar-sidenav > .nav-item .sidenav-second-level > li > a {
-      padding-left: 2.75em;
+      padding-left: 3.5em;
     }
 
     #mainNav .navbar-collapse .navbar-sidenav > .nav-item .sidenav-third-level > li > a {
@@ -396,7 +402,7 @@
   #mainNav.navbar-dark .navbar-collapse .navbar-sidenav > .nav-item .sidenav-second-level > li > a,
   #mainNav.navbar-dark .navbar-collapse .navbar-sidenav > .nav-item .sidenav-third-level > li > a {
     color: #ffffff;
-    font-size: 20px;
+    font-size: 16px;
   }
 
   #mainNav.navbar-dark
@@ -535,6 +541,10 @@
     right: -25px;
     font-size: 5rem;
     transform: rotate(15deg);
+  }
+
+  .card > .card-footer {
+    background-color: rgba(0, 0, 0, 0.1);
   }
 
   .card-login {

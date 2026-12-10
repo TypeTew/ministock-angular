@@ -15,6 +15,18 @@ describe('LoginRegisterComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
+  it('should render the binding debug values', () => {
+    const fixture = TestBed.createComponent(LoginRegisterComponent);
+    fixture.detectChanges();
+
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('One Binding');
+    expect(text).toContain('Hello Angular');
+    expect(text).toContain('08343434');
+    expect(text).toContain('Two Binding');
+    expect(text).toContain('"email": ""');
+  });
+
   it('should switch between login and register tabs', () => {
     const fixture = TestBed.createComponent(LoginRegisterComponent);
     fixture.detectChanges();
