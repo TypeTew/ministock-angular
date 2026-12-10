@@ -184,6 +184,17 @@
   white-space: nowrap;
 }
 
+.dropdown-header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dropdown-header-actions .btn-close {
+  flex: 0 0 auto;
+}
+
 .dropdown-divider {
   height: 0;
   margin: 0.5rem 0;

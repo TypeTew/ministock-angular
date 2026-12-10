@@ -120,7 +120,15 @@
             </span>
           </button>
           <div class="dropdown-menu" [class.show]="messagesOpen()">
-            <h6 class="dropdown-header">New Messages:</h6>
+            <div class="dropdown-header dropdown-header-actions">
+              <span>New Messages:</span>
+              <button
+                type="button"
+                class="btn-close"
+                aria-label="Close messages"
+                (click)="closeMessages()"
+              ></button>
+            </div>
             <div class="dropdown-divider"></div>
             <a class="dropdown-item" routerLink="/backend">
               <strong>David Miller</strong>
@@ -171,7 +179,15 @@
             </span>
           </button>
           <div class="dropdown-menu" [class.show]="alertsOpen()">
-            <h6 class="dropdown-header">New Alerts:</h6>
+            <div class="dropdown-header dropdown-header-actions">
+              <span>New Alerts:</span>
+              <button
+                type="button"
+                class="btn-close"
+                aria-label="Close alerts"
+                (click)="closeAlerts()"
+              ></button>
+            </div>
             <div class="dropdown-divider"></div>
             <a class="dropdown-item" routerLink="/backend">
               <span class="text-success">

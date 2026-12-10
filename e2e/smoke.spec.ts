@@ -143,6 +143,19 @@ test.describe('backend shell', () => {
     await expect(page.locator('.backend-shell')).toHaveClass(/sidenav-toggled/);
   });
 
+  test('messages menu can be closed with its close button', async ({ page }) => {
+    await page.goto('/backend');
+
+    const trigger = page.locator('#messagesDropdown');
+    await trigger.click();
+    await expect(page.locator('.dropdown-menu.show')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Close messages' }).click();
+
+    await expect(page.locator('.dropdown-menu.show')).toHaveCount(0);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  });
+
   test('message and alert menus are mutually exclusive', async ({ page }) => {
     await page.goto('/backend');
 

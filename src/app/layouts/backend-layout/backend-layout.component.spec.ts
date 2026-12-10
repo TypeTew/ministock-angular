@@ -48,4 +48,22 @@ describe('BackendLayoutComponent', () => {
 
     expect(fixture.nativeElement.querySelectorAll('.dropdown-menu.show').length).toBe(0);
   });
+
+  it('should close the messages menu from its close button', () => {
+    const fixture = TestBed.createComponent(BackendLayoutComponent);
+    fixture.detectChanges();
+
+    const trigger: HTMLElement = fixture.nativeElement.querySelector('#messagesDropdown');
+    trigger.click();
+    fixture.detectChanges();
+
+    const close: HTMLButtonElement = fixture.nativeElement.querySelector(
+      '[aria-label="Close messages"]',
+    );
+    close.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelectorAll('.dropdown-menu.show').length).toBe(0);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  });
 });

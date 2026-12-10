@@ -33,6 +33,14 @@ export class BackendLayoutComponent {
     this.messagesOpen.set(false);
   }
 
+  protected closeMessages(): void {
+    this.messagesOpen.set(false);
+  }
+
+  protected closeAlerts(): void {
+    this.alertsOpen.set(false);
+  }
+
   protected toggleComponents(): void {
     this.componentsOpen.update((open) => !open);
   }
